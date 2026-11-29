@@ -1,7 +1,7 @@
 import axios from 'axios'
-// 创建用于Token刷新的Axios
+// 创建用于Token刷新的Axios，动态地址
 const refreshAxios = axios.create({
-    baseURL: 'http://localhost:8080',
+    baseURL: `${window.location.protocol}//${window.location.hostname}:8080`,
     timeout: 10000
 })
 //标记当前是否正在刷新Token

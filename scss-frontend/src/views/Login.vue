@@ -87,7 +87,7 @@ const handleLogin = async () => {
   try {
     // 3. 调用 Spring Boot 登录接口
     const response = await axios.post(
-        'http://localhost:8080/user/login',
+        '/user/login',
         {
           username: form.username.trim(),
           password: form.password

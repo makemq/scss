@@ -125,8 +125,7 @@ public class AiCourseServiceImpl implements AiCourseService {
             3.不得编造课程、教师或课程信息。
             4.优先考虑学生指定的教师、课程性质和授课方式。
             5.如果没有合适课程，返回空的courseIds数组。
-            6.不要输出Markdown代码块，只返回JSON。
-            7.学生询问无关问题涉一概不回答。 
+            6.不要输出Markdown代码块，只返回JSON。            
             返回格式：
             {
               "reason": "推荐理由",
@@ -182,3 +181,4 @@ public class AiCourseServiceImpl implements AiCourseService {
         }
     }
 }
+//7.学生询问无关问题涉一概不回答。
