@@ -35,12 +35,10 @@ public class UserController {
         if (request == null) {
             return Result.error(400, "注册信息不能为空");
         }
-        if (request.getUsername() == null
-                || request.getUsername().isBlank()) {
+        if (request.getUsername() == null || request.getUsername().isBlank()) {
             return Result.error(400, "用户名不能为空");
         }
-        if (request.getPassword() == null
-                || request.getPassword().isBlank()) {
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
             return Result.error(400, "密码不能为空");
         }
         try {

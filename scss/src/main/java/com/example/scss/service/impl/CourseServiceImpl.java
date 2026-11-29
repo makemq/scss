@@ -85,7 +85,6 @@ public class CourseServiceImpl implements CourseService {
                     .like(Course::getTeacher, searchKeyword)
             );
         }
-
         return courseMapper.selectPage(page,wrapper);
     }
 }
