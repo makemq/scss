@@ -44,7 +44,7 @@ const updateStudent = async () => {
   try {
     const token = localStorage.getItem('accessToken')
     const response = await axios.put(
-        'http://localhost:8080/student/update',
+        '/student/update',
         {
           id: editStudent.value.id,
           name: editStudent.value.name.trim(),
@@ -77,7 +77,7 @@ const deleteStudent = async (id) => {
   try {
     const token = localStorage.getItem('accessToken')
     const response = await axios.delete(
-        `http://localhost:8080/student/${id}`,
+        `/student/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -105,7 +105,7 @@ const addStudent = async () => {
   try {
     const token = localStorage.getItem('accessToken')
     const response = await axios.post(
-        'http://localhost:8080/student/add',
+        '/student/add',
         {
           name: newStudent.value.name.trim(),
           studentNo: newStudent.value.studentNo.trim()
@@ -137,7 +137,7 @@ const loadStudents = async () => {
   try {
     const token = localStorage.getItem('accessToken')
     const response = await axios.get(
-        'http://localhost:8080/student/page',
+        '/student/page',
         {
           params: {
             keyword: keyword.value,

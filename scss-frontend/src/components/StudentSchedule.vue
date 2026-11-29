@@ -28,7 +28,7 @@ const loadSchedule = async () => {
 
   try {
     const response = await axios.get(
-        'http://localhost:8080/enrollment/my/schedule',
+        '/enrollment/my/schedule',
         { headers: getHeaders() }
     )
 

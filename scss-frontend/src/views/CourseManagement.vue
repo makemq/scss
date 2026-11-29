@@ -34,7 +34,7 @@ const loadCourses = async () => {
   loading.value = true
   try {
     const response = await axios.get(
-        'http://localhost:8080/course/page',
+        '/course/page',
         {
           params: {
             keyword: keyword.value,
@@ -75,7 +75,7 @@ const addCourse = async () => {
 
   try {
     const response = await axios.post(
-        'http://localhost:8080/course/add',
+        '/course/add',
         course,
         { headers: getHeaders() }
     )
@@ -111,7 +111,7 @@ const updateCourse = async () => {
 
   try {
     const response = await axios.put(
-        'http://localhost:8080/course/update',
+        '/course/update',
         course,
         { headers: getHeaders() }
     )
@@ -134,7 +134,7 @@ const deleteCourse = async (id) => {
 
   try {
     const response = await axios.delete(
-        `http://localhost:8080/course/${id}`,
+        `/course/${id}`,
         { headers: getHeaders() }
     )
 

@@ -20,7 +20,7 @@ const handleLoginSuccess = async (token) => {
 
   try {
     const response = await axios.get(
-        'http://localhost:8080/user/me',
+        '/user/me',
         {
           headers: {
             Authorization: `Bearer ${token}`

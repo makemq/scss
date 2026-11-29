@@ -20,14 +20,14 @@ const loadData = async () => {
 
   try {
     const [courseResponse, enrollmentResponse] = await Promise.all([
-      axios.get('http://localhost:8080/course/page', {
+      axios.get('/course/page', {
         params: {
           pageNum: pageNum.value,
           pageSize: pageSize.value
         },
         headers: getHeaders()
       }),
-      axios.get('http://localhost:8080/enrollment/my', {
+      axios.get('/enrollment/my', {
         headers: getHeaders()
       })
     ])
@@ -63,7 +63,7 @@ const isFull = (course) => {
 const selectCourse = async (courseId) => {
   try {
     const response = await axios.post(
-        `http://localhost:8080/enrollment/select/${courseId}`,
+        `/enrollment/select/${courseId}`,
         {},
         { headers: getHeaders() }
     )
@@ -85,7 +85,7 @@ const dropCourse = async (courseId) => {
 
   try {
     const response = await axios.delete(
-        `http://localhost:8080/enrollment/drop/${courseId}`,
+        `/enrollment/drop/${courseId}`,
         { headers: getHeaders() }
     )
 

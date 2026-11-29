@@ -67,7 +67,7 @@ const recommendCourses = async () => {
 
   try {
     const response = await axios.post(
-        'http://localhost:8080/ai/course/recommend',
+        '/ai/course/recommend',
         {
           interest: form.value.interest.trim(),
           learningGoal: form.value.learningGoal.trim(),
@@ -130,7 +130,7 @@ const fetchStudyProgress = async () => {
 
   try {
     const response = await axios.get(
-        'http://localhost:8080/student/progress'
+        '/student/progress'
     )
 
     if (response.data.code === 200) {
@@ -155,7 +155,7 @@ const fetchStudyRequirements = async () => {
 
   try {
     const response = await axios.get(
-        'http://localhost:8080/student/requirements'
+        '/student/requirements'
     )
 
     if (response.data.code === 200) {
@@ -192,7 +192,7 @@ const sendChatMessage = async () => {
 
   try {
     const response = await axios.post(
-        'http://localhost:8080/ai/chat',
+        '/ai/chat',
         {
           message: message
         }

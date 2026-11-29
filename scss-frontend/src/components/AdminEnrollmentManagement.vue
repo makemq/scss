@@ -16,7 +16,7 @@ const loadRecords = async () => {
     const token = localStorage.getItem('accessToken')
 
     const response = await axios.get(
-        'http://localhost:8080/enrollment/admin/list',
+        '/enrollment/admin/list',
         {
           headers: {
             Authorization: `Bearer ${token}`
