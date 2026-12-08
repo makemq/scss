@@ -1,3 +1,4 @@
 Hello Git!
 This is my second change.
 Third change.
+This change will be reverted.
