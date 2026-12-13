@@ -8,7 +8,7 @@
 
 **Tech Stack:** Java 21、Spring Boot、MyBatis-Plus、MySQL、Spring Data Redis、JUnit、Mockito、Maven Wrapper。
 
-**Spec:** 项目需求基线见 [SCSS-PRD-V3.0.md](../../../../docs/product/SCSS-PRD-V3.0.md)。本计划对应 PRD 的 `PRD-CACHE-01`（课程写入成功后，后续开始的列表/详情查询不得读到旧版本）和验收项 `AC-23`。产品层需求与本计划的技术设计、任务步骤和测试条件共同构成本次实施依据；如技术计划与 PRD 的业务边界冲突，以已确认的 PRD 和用户后续明确决策为准。
+**Spec:** 项目需求基线见 [SCSS-PRD-V3.0.md](../../product/SCSS-PRD-V3.0.md)。本计划对应 PRD 的 `PRD-CACHE-01`（课程写入成功后，后续开始的列表/详情查询不得读到旧版本）和验收项 `AC-23`。产品层需求与本计划的技术设计、任务步骤和测试条件共同构成本次实施依据；如技术计划与 PRD 的业务边界冲突，以已确认的 PRD 和用户后续明确决策为准。
 
 ## Global Constraints
 
