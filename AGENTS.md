@@ -65,7 +65,7 @@
 
 ## 7. 测试与构建验收
 
-- 后端验证从 `scss/` 目录使用 Maven Wrapper，优先执行覆盖本次变更的定向测试，例如 ` .\mvnw.cmd "-Dtest=实际测试类名" test`。运行 `@SpringBootTest` 前，先遵守 `scss/AGENTS.md` 对外部服务、Seeder 和真实数据库的检查要求。
+- 后端验证从 `scss/` 目录使用 Maven Wrapper，优先执行覆盖本次变更的定向测试，例如 `.\mvnw.cmd "-Dtest=实际测试类名" test`。运行 `@SpringBootTest` 前，先遵守 `scss/AGENTS.md` 对外部服务、Seeder 和真实数据库的检查要求。
 - 前端构建从 `scss-frontend/` 目录执行 `npm run build`。执行前核对 `package.json` 声明的 Node.js 版本要求和当前安装依赖；不得为通过构建而擅自升级依赖。
 - 未实际执行的 Maven 测试、`npm run build`、数据库联调、Redis 故障验证或模型调用，必须标记为“未执行”，不能推断为通过。
 - 验收报告至少包含：修改文件、实现内容、实际执行的检查及结果、未执行的验证及原因、遗留问题。
