@@ -8,7 +8,7 @@
 
 **Tech Stack:** Java 21、Spring Boot、MyBatis-Plus、MySQL、Spring Data Redis、JUnit、Mockito、Maven Wrapper。
 
-**Spec:** 本对话中用户批准的 Brainstorming 最终设计总结。没有独立规格文件。本计划中的范围、约束和验收表可随计划交接。
+**Spec:** 项目需求基线见 [SCSS-PRD-V3.0.md](../../../../docs/product/SCSS-PRD-V3.0.md)。本计划对应 PRD 的 `PRD-CACHE-01`（课程写入成功后，后续开始的列表/详情查询不得读到旧版本）和验收项 `AC-23`。产品层需求与本计划的技术设计、任务步骤和测试条件共同构成本次实施依据；如技术计划与 PRD 的业务边界冲突，以已确认的 PRD 和用户后续明确决策为准。
 
 ## Global Constraints
 
@@ -21,6 +21,18 @@
 - 连接前由测试夹具拒绝非回环主机和非测试专用库名，例如前缀 `scss_cache_it_`。测试账号仅能访问专用库。Redis 使用专用实例和每次运行唯一前缀。缺少安全配置时，集成验证应明确失败，不能静默通过或回退到默认连接。
 - 集成环境显式禁用 `app.seed-test-accounts` 和 `spring.sql.init.mode`，其中后者设为 `never`，并且不注册 `StudentAccountSeeder`。测试夹具只对专用库装载最小虚构数据。生产迁移由授权部署流程单独执行，应用启动不执行迁移脚本。
 - 验证用 `-Dtest` 指定文件中的类名。现有 `ScssApplicationTests`、`RedisTest`、`UserServiceTest` 和 `PasswordConfigTest` 会加载完整应用，不能作为本计划的默认全量回归命令。
+
+## 需求与验收追踪
+
+| 层级 | 来源 | 本计划中的对应内容 |
+| --- | --- | --- |
+| 产品需求 | `docs/product/SCSS-PRD-V3.0.md` / `PRD-CACHE-01` | 课程写入成功后，后续开始的列表/详情查询不得读到旧版本。 |
+| 产品验收 | `docs/product/SCSS-PRD-V3.0.md` / `AC-23` | 五类写操作成功后，列表和详情返回新提交状态；覆盖并发回填、Redis 故障与应用重启。 |
+| 技术规范 | 本计划的 Global Constraints、Review Focus | 单实例一致性、MySQL 事务版本、Redis 故障降级、启动恢复和并发边界。 |
+| 实施步骤 | Task 1–6 | 持久化版本、单实例协调、写事务、查询缓存、故障恢复、接口联调与性能基准。 |
+| 测试证据 | 各 Task 的测试类与最终定向回归 | 只把实际执行并通过的测试记为通过；性能目标不预设未经测量的阈值。 |
+
+**范围边界：** 本计划只实施课程缓存版本一致性，不修改产品 E-R 图，不改变既有 HTTP 路由、角色、请求/响应结构或分页行为；若实施中发现必须改变这些边界，先暂停并取得用户确认。
 
 ## Review Focus
 
